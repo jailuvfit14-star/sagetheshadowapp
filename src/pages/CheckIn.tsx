@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../contexts/AppContext';
 import type { DailyCheckIn, EnergyLevel, CyclePhase } from '../types';
 import { Heart, Plus, X } from 'lucide-react';
+import CheckInInsights from '../components/CheckInInsights';
 import './CheckIn.css';
 
 const CheckIn: React.FC = () => {
@@ -15,6 +16,7 @@ const CheckIn: React.FC = () => {
     mood: '',
     notes: '',
   });
+  const [completedCheckIn, setCompletedCheckIn] = useState<DailyCheckIn | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,6 +35,14 @@ const CheckIn: React.FC = () => {
 
     addCheckIn(checkIn);
 
+    // Show insights modal
+    setCompletedCheckIn(checkIn);
+  };
+
+  const handleCloseInsights = () => {
+    setCompletedCheckIn(null);
+
+    // Reset form
     setFormData({
       boundaryStruggles: '',
       triggers: [''],
@@ -42,8 +52,6 @@ const CheckIn: React.FC = () => {
       mood: '',
       notes: '',
     });
-
-    alert('Check-in saved! Thank you for showing up for yourself today.');
   };
 
   const addTriggerField = () => {
@@ -229,6 +237,10 @@ const CheckIn: React.FC = () => {
           <p>You showed up today. That's enough.</p>
         </div>
       </div>
+
+      {completedCheckIn && (
+        <CheckInInsights checkIn={completedCheckIn} onClose={handleCloseInsights} />
+      )}
     </div>
   );
 };
