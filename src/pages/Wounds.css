@@ -1,0 +1,226 @@
+.wounds-page {
+  padding: 2rem 0;
+}
+
+.wounds-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-off-white);
+  border: 2px solid var(--color-warm-gray);
+  border-radius: 0.5rem;
+}
+
+.search-box input {
+  border: none;
+  background: none;
+  padding: 0;
+  width: 100%;
+}
+
+.search-box input:focus {
+  box-shadow: none;
+}
+
+.phase-filter {
+  min-width: 200px;
+}
+
+.wounds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.wound-card {
+  background: var(--color-off-white);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(93, 71, 66, 0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.wound-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(93, 71, 66, 0.15);
+  border-color: var(--color-sage);
+}
+
+.wound-card h3 {
+  color: var(--color-gold-dark);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.wound-card p {
+  color: var(--color-deep-brown);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.wound-card button {
+  width: 100%;
+}
+
+.wound-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(61, 53, 48, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.wound-modal {
+  background: var(--color-cream);
+  border-radius: 1rem;
+  padding: 3rem;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(93, 71, 66, 0.3);
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: var(--color-deep-brown);
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+  width: auto;
+}
+
+.close-modal:hover {
+  color: var(--color-charcoal);
+  transform: none;
+  box-shadow: none;
+}
+
+.wound-description {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--color-deep-brown);
+  margin-bottom: 2rem;
+  font-family: var(--font-accent);
+}
+
+.wound-section {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.wound-section:last-child {
+  border-bottom: none;
+}
+
+.wound-section h3 {
+  color: var(--color-charcoal);
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.wound-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.wound-section li {
+  padding: 0.75rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--color-deep-brown);
+  line-height: 1.6;
+}
+
+.wound-section li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+  font-weight: bold;
+}
+
+.phase-connection {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--color-off-white);
+  border-radius: 0.5rem;
+  border-left: 4px solid var(--color-sage);
+}
+
+.phase-connection:last-child {
+  margin-bottom: 0;
+}
+
+.phase-connection h4 {
+  color: var(--color-sage);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.phase-connection p {
+  margin: 0;
+  color: var(--color-deep-brown);
+  line-height: 1.6;
+}
+
+.affirmations {
+  background: linear-gradient(135deg, var(--color-sage-light), var(--color-blush));
+  padding: 2rem;
+  border-radius: 0.5rem;
+  border: none;
+}
+
+.affirmation {
+  font-family: var(--font-accent);
+  font-size: 1.125rem;
+  color: var(--color-charcoal);
+  font-style: italic;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 0.375rem;
+}
+
+.affirmation:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .wound-modal {
+    padding: 2rem 1.5rem;
+  }
+
+  .wounds-grid {
+    grid-template-columns: 1fr;
+  }
+}

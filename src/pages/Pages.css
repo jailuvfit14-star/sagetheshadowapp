@@ -1,0 +1,60 @@
+.page {
+  padding: 2rem 0;
+  min-height: 70vh;
+}
+
+.coming-soon-card {
+  background: var(--color-off-white);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(93, 71, 66, 0.05);
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.coming-soon-card h3 {
+  color: var(--color-gold-dark);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.coming-soon-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.coming-soon-card li {
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: var(--color-sage-light);
+  border-radius: 0.5rem;
+  color: var(--color-deep-brown);
+  line-height: 1.6;
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.coming-soon-card li::before {
+  content: '✓';
+  position: absolute;
+  left: 1rem;
+  color: var(--color-sage);
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.note {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--color-sage-light), var(--color-blush));
+  border-radius: 0.5rem;
+  font-style: italic;
+  color: var(--color-charcoal);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .coming-soon-card {
+    padding: 1.5rem;
+  }
+}
