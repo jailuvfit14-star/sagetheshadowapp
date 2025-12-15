@@ -16,13 +16,13 @@ export type CyclePhase = 'menstrual' | 'follicular' | 'ovulatory' | 'luteal';
 export type EnergyLevel = 'depleted' | 'low' | 'moderate' | 'high';
 
 export type WellnessPillar =
+  | 'nervous-system'
   | 'movement'
-  | 'nourishment'
+  | 'journaling'
+  | 'boundaries'
   | 'rest'
-  | 'expression'
-  | 'connection'
-  | 'ritual'
-  | 'embodiment';
+  | 'nourishment'
+  | 'spiritual';
 
 export type Ritual = {
   id: string;
